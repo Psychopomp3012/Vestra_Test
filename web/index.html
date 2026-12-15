@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bill Splitter</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 420px; margin: 48px auto; padding: 0 24px; color: #111; }
+  label { display: block; margin-top: 16px; font-weight: 600; }
+  input { width: 100%; padding: 10px; font-size: 16px; margin-top: 6px; box-sizing: border-box; }
+  button { margin-top: 20px; padding: 12px 20px; font-size: 16px; border: 0; border-radius: 999px; background: #111; color: #fff; }
+  #out { margin-top: 20px; font-size: 18px; }
+</style>
+</head>
+<body>
+<h1>Bill Splitter</h1>
+<label for="total">Total (₹)</label><input id="total" type="number" value="1000">
+<label for="people">People</label><input id="people" type="number" value="3">
+<label for="tip">Tip %</label><input id="tip" type="number" value="10">
+<button id="go">Split</button>
+<p id="out"></p>
+<script>
+  // Same rule as lab/split.py: whole paise, the first few pay one paisa more.
+  document.getElementById("go").onclick = () => {
+    const total = +document.getElementById("total").value;
+    const people = +document.getElementById("people").value;
+    const tip = +document.getElementById("tip").value;
+    const out = document.getElementById("out");
+    if (people < 1 || total < 0 || tip < 0) { out.textContent = "Check the numbers."; return; }
+    const paise = Math.round(total * 100 * (1 + tip / 100));
+    const base = Math.floor(paise / people), extra = paise % people;
+    const shares = Array.from({ length: people }, (_, i) => ((base + (i < extra ? 1 : 0)) / 100).toFixed(2));
+    out.textContent = "Each pays: ₹" + shares.join(", ₹");
+  };
+</script>
+</body>
+</html>
